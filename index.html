@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#a18b68" />
+    <title>Верити — кликер</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="game-shell" class="game-shell theme-0">
+      <section id="play-zone" class="play-zone theme-0" aria-label="Игровая зона">
+        <header class="play-header">
+          <div class="balance"><img class="coin-icon" src="assets/energy-sun.svg" alt="" /><span id="coins">0</span><small>энергия</small></div>
+        </header>
+
+        <div class="playfield">
+          <div class="ambient ambient-one" aria-hidden="true"></div>
+          <div class="ambient ambient-two" aria-hidden="true"></div>
+          <div class="backdrop-doodles" aria-hidden="true">
+            <img class="backdrop-veriti backdrop-veriti-01" data-bg-verity src="assets/verity/forms/verity-01.png" alt="" draggable="false" />
+            <img class="backdrop-veriti backdrop-veriti-02" data-bg-verity src="assets/verity/forms/verity-01.png" alt="" draggable="false" />
+            <img class="backdrop-veriti backdrop-veriti-03" data-bg-verity src="assets/verity/forms/verity-01.png" alt="" draggable="false" />
+            <img class="backdrop-veriti backdrop-veriti-04" data-bg-verity src="assets/verity/forms/verity-01.png" alt="" draggable="false" />
+            <img class="backdrop-veriti backdrop-veriti-05" data-bg-verity src="assets/verity/forms/verity-01.png" alt="" draggable="false" />
+            <img class="backdrop-veriti backdrop-veriti-06" data-bg-verity src="assets/verity/forms/verity-01.png" alt="" draggable="false" />
+            <img class="backdrop-veriti backdrop-veriti-07" data-bg-verity src="assets/verity/forms/verity-01.png" alt="" draggable="false" />
+            <img class="backdrop-veriti backdrop-veriti-08" data-bg-verity src="assets/verity/forms/verity-01.png" alt="" draggable="false" />
+            <img class="backdrop-veriti backdrop-veriti-09" data-bg-verity src="assets/verity/forms/verity-01.png" alt="" draggable="false" />
+            <span class="doodle-star doodle-star-a">✦</span><span class="doodle-star doodle-star-b">✧</span>
+            <span class="doodle-star doodle-star-c">✦</span><span class="doodle-star doodle-star-d">✧</span>
+            <span class="doodle-dot doodle-dot-a"></span><span class="doodle-dot doodle-dot-b"></span>
+            <span class="doodle-dot doodle-dot-c"></span>
+            <span class="doodle-star doodle-star-e">✧</span><span class="doodle-star doodle-star-f">✦</span>
+            <span class="doodle-ring doodle-ring-a"></span><span class="doodle-ring doodle-ring-b"></span>
+            <span class="doodle-comet doodle-comet-a"></span><span class="doodle-comet doodle-comet-b"></span>
+          </div>
+          <div class="side-stats" aria-label="Показатели Верити">
+            <div class="side-stat"><span>СИЛА КЛИКА</span><strong>+<i id="click-power">1</i></strong></div>
+            <div class="side-stat"><span>В СЕКУНДУ</span><strong>+<i id="passive-rate">0</i></strong></div>
+          </div>
+          <div class="streak-card" aria-label="Серия быстрых кликов">
+            <span class="streak-mark" aria-hidden="true">⚡</span>
+            <div><small>СЕРИЯ</small><strong id="streak-count">×0</strong></div>
+          </div>
+          <section class="session-quest" aria-label="Задание на сейчас">
+            <div class="quest-heading"><span>ЗАДАНИЕ</span><strong><img class="coin-icon" src="assets/energy-sun.svg" alt="" /> <span id="quest-reward">20</span></strong></div>
+            <div class="quest-title">Сделай <b id="quest-goal">10</b> кликов</div>
+            <div class="quest-progress-row"><div class="quest-track"><div id="quest-fill" class="quest-fill"></div></div><strong><span id="quest-count">0</span>/<span id="quest-total">10</span></strong></div>
+          </section>
+          <button id="settings-button" class="settings-button" type="button" aria-label="Настройки" aria-haspopup="dialog" aria-controls="settings-dialog">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><defs><mask id="gear-cutout"><rect width="64" height="64" fill="white"/><circle cx="32" cy="32" r="8.5" fill="black"/></mask></defs><path class="gear-shape" mask="url(#gear-cutout)" d="M27 3H37V11.5Q40 12.5 42.5 14L49 8L56 15L50 21.5Q51.5 24 52.5 27H61V37H52.5Q51.5 40 50 42.5L56 49L49 56L42.5 50Q40 51.5 37 52.5V61H27V52.5Q24 51.5 21.5 50L15 56L8 49L14 42.5Q12.5 40 11.5 37H3V27H11.5Q12.5 24 14 21.5L8 15L15 8L21.5 14Q24 12.5 27 11.5Z"/><circle class="gear-hole" cx="32" cy="32" r="8.5"/></svg>
+          </button>
+          <button id="sound-toggle" class="sound-button" type="button" aria-label="Включить звук" aria-pressed="false" title="Включить звук">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path class="music-note" d="M12 22V7l15-3v15"/><circle class="music-note" cx="8" cy="24" r="4.5"/><circle class="music-note" cx="22" cy="21" r="4.5"/><path class="sound-off-slash" d="M4 28 28 4"/></svg>
+          </button>
+          <div class="character-title"><strong id="form-name">Обычный Верити</strong></div>
+          <div class="character-wrap">
+            <div id="verity" class="verity level-0" role="button" tabindex="0" aria-label="Нажми на Верити">
+              <img id="verity-art" class="verity-art" src="assets/verity/verity-base.svg" alt="Верити" draggable="false" />
+            </div>
+            <div id="tap-burst" class="tap-burst" aria-hidden="true">+1</div>
+          </div>
+
+          <section class="progress-card" aria-label="Прогресс до следующей формы">
+            <span>До следующей формы</span>
+            <strong id="progress-text">0 / 10 очков</strong>
+          </section>
+          <div id="character-hint" class="character-hint">Нажми, чтобы получить энергию</div>
+        </div>
+
+      </section>
+
+      <aside class="shop-panel" aria-label="Улучшения">
+        <header class="shop-header"><h1>Улучшения</h1></header>
+        <div class="shop-list">
+          <article class="upgrade-card" data-upgrade-key="clickLevel">
+            <div class="upgrade-icon icon-pulse"><img src="assets/upgrades/boom-clicker.png" alt="Палец нажимает на кнопку" /></div>
+            <div class="upgrade-info"><h2>Бумкликатор</h2><p id="click-upgrade-effect">+1 к силе клика</p><div class="upgrade-owned">Уровень <b id="click-upgrade-level">0</b></div></div>
+            <button class="buy-button" id="buy-click" type="button"><span>Купить</span><b><img class="coin-icon" src="assets/energy-sun.svg" alt="" /> <em id="click-upgrade-cost">25</em></b></button>
+          </article>
+          <article class="upgrade-card" data-upgrade-key="passiveLevel">
+            <div class="upgrade-icon icon-echo"><img src="assets/upgrades/bee-generator.png" alt="Пчела с генератором" /></div>
+            <div class="upgrade-info"><h2>Пчёло-генератор</h2><p id="passive-upgrade-effect">+1 энергия/сек</p><div class="upgrade-owned">Уровень <b id="passive-upgrade-level">0</b></div></div>
+            <button class="buy-button" id="buy-passive" type="button"><span>Купить</span><b><img class="coin-icon" src="assets/energy-sun.svg" alt="" /> <em id="passive-upgrade-cost">80</em></b></button>
+          </article>
+          <article class="upgrade-card" data-upgrade-key="critLevel">
+            <div class="upgrade-icon icon-surge"><img src="assets/upgrades/sneeze-crit.png" alt="Весёлый голубой Верити с искрами" /></div>
+            <div class="upgrade-info"><h2>Апчхи-крит</h2><p>Шанс получить x4 энергии</p><div class="upgrade-owned">Уровень <b id="crit-upgrade-level">0</b></div></div>
+            <button class="buy-button" id="buy-crit" type="button"><span>Купить</span><b><img class="coin-icon" src="assets/energy-sun.svg" alt="" /> <em id="crit-upgrade-cost">160</em></b></button>
+          </article>
+          <article class="upgrade-card" data-upgrade-key="comboLevel">
+            <div class="upgrade-icon icon-echo"><img src="assets/upgrades/tap-tap-tararam.png" alt="Тяжёлый ботинок для быстрых кликов" /></div>
+            <div class="upgrade-info"><h2>Тап-Тап-Тарарам</h2><p>Бонус за каждые 10 кликов в серии</p><div class="upgrade-owned">Уровень <b id="combo-upgrade-level">0</b></div></div>
+            <button class="buy-button" id="buy-combo" type="button"><span>Купить</span><b><img class="coin-icon" src="assets/energy-sun.svg" alt="" /> <em id="combo-upgrade-cost">120</em></b></button>
+          </article>
+          <article class="upgrade-card" data-upgrade-key="sparkLevel">
+            <div class="upgrade-icon icon-pulse"><img src="assets/upgrades/running-spark.png" alt="Бегущая искра в кроссовках" /></div>
+            <div class="upgrade-info"><h2>Искра на ножках</h2><p>Искра приносит больше энергии</p><div class="upgrade-owned">Уровень <b id="spark-upgrade-level">0</b></div></div>
+            <button class="buy-button" id="buy-spark" type="button"><span>Купить</span><b><img class="coin-icon" src="assets/energy-sun.svg" alt="" /> <em id="spark-upgrade-cost">220</em></b></button>
+          </article>
+          <article class="upgrade-card" data-upgrade-key="resonanceLevel">
+            <div class="upgrade-icon icon-surge"><img src="assets/upgrades/echo-boomerang.png" alt="Верити под аркой эха" /></div>
+            <div class="upgrade-info"><h2>Эхо-бумеранг</h2><p>Пассивный доход усиливает клики</p><div class="upgrade-owned">Уровень <b id="resonance-upgrade-level">0</b></div></div>
+            <button class="buy-button" id="buy-resonance" type="button"><span>Купить</span><b><img class="coin-icon" src="assets/energy-sun.svg" alt="" /> <em id="resonance-upgrade-cost">350</em></b></button>
+          </article>
+          <article class="upgrade-card" data-upgrade-key="formLevel">
+            <div class="upgrade-icon icon-echo"><img src="assets/upgrades/form-patty.png" alt="Стопка цветных форм" /></div>
+            <div class="upgrade-info"><h2>Формо-жмых</h2><p>Новые формы усиливают клик</p><div class="upgrade-owned">Уровень <b id="form-upgrade-level">0</b></div></div>
+            <button class="buy-button" id="buy-form" type="button"><span>Купить</span><b><img class="coin-icon" src="assets/energy-sun.svg" alt="" /> <em id="form-upgrade-cost">500</em></b></button>
+          </article>
+          <article class="upgrade-card" data-upgrade-key="offlineLevel">
+            <div class="upgrade-icon icon-surge"><img src="assets/upgrades/sleepy-battery.png" alt="Сонная батарейка" /></div>
+            <div class="upgrade-info"><h2>Сонный аккумулятор</h2><p>Доход копится, пока тебя нет</p><div class="upgrade-owned">Уровень <b id="offline-upgrade-level">0</b></div></div>
+            <button class="buy-button" id="buy-offline" type="button"><span>Купить</span><b><img class="coin-icon" src="assets/energy-sun.svg" alt="" /> <em id="offline-upgrade-cost">650</em></b></button>
+          </article>
+          <article class="upgrade-card" data-upgrade-key="discountLevel">
+            <div class="upgrade-icon"><img src="assets/upgrades/discount-megaphone.png" alt="Мегафон со скидкой" /></div>
+            <div class="upgrade-info"><h2>Скидкофон</h2><p id="discount-upgrade-effect">Снижает цены всех улучшений</p><div class="upgrade-owned">Уровень <b id="discount-upgrade-level">0</b></div></div>
+            <button class="buy-button" id="buy-discount" type="button"><span>Купить</span><b><img class="coin-icon" src="assets/energy-sun.svg" alt="" /> <em id="discount-upgrade-cost">900</em></b></button>
+          </article>
+          <article class="upgrade-card" data-upgrade-key="questBonusLevel">
+            <div class="upgrade-icon"><img src="assets/upgrades/quest-pinata.png" alt="Праздничная пиньята" /></div>
+            <div class="upgrade-info"><h2>Квестовая пиньята</h2><p id="quest-bonus-effect">Увеличивает награду за задания</p><div class="upgrade-owned">Уровень <b id="quest-bonus-level">0</b></div></div>
+            <button class="buy-button" id="buy-quest-bonus" type="button"><span>Купить</span><b><img class="coin-icon" src="assets/energy-sun.svg" alt="" /> <em id="quest-bonus-cost">1 200</em></b></button>
+          </article>
+          <article class="upgrade-card" data-upgrade-key="formSpringLevel">
+            <div class="upgrade-icon"><img src="assets/upgrades/form-spring.png" alt="Верити на пружине" /></div>
+            <div class="upgrade-info"><h2>Формо-пружина</h2><p id="form-spring-effect">Больше очков формы за клик</p><div class="upgrade-owned">Уровень <b id="form-spring-level">0</b></div></div>
+            <button class="buy-button" id="buy-form-spring" type="button"><span>Купить</span><b><img class="coin-icon" src="assets/energy-sun.svg" alt="" /> <em id="form-spring-cost">1 600</em></b></button>
+          </article>
+          <article class="upgrade-card" data-upgrade-key="streakTimeLevel">
+            <div class="upgrade-icon"><img src="assets/upgrades/combo-velcro.png" alt="Секундомер, удержанный лентой" /></div>
+            <div class="upgrade-info"><h2>Комбо-липучка</h2><p id="streak-time-effect">Серия не сбрасывается дольше</p><div class="upgrade-owned">Уровень <b id="streak-time-level">0</b></div></div>
+            <button class="buy-button" id="buy-streak-time" type="button"><span>Купить</span><b><img class="coin-icon" src="assets/energy-sun.svg" alt="" /> <em id="streak-time-cost">2 000</em></b></button>
+          </article>
+          <article class="upgrade-card" data-upgrade-key="critPowerLevel">
+            <div class="upgrade-icon"><img src="assets/upgrades/crit-croissant.png" alt="Улыбающийся круассан" /></div>
+            <div class="upgrade-info"><h2>Крито-круассан</h2><p id="crit-power-effect">Усиливает критический клик</p><div class="upgrade-owned">Уровень <b id="crit-power-level">0</b></div></div>
+            <button class="buy-button" id="buy-crit-power" type="button"><span>Купить</span><b><img class="coin-icon" src="assets/energy-sun.svg" alt="" /> <em id="crit-power-cost">2 400</em></b></button>
+          </article>
+          <article class="upgrade-card" data-upgrade-key="evolutionBonusLevel">
+            <div class="upgrade-icon"><img src="assets/upgrades/evolution-popper.png" alt="Праздничная хлопушка" /></div>
+            <div class="upgrade-info"><h2>Эволюционная хлопушка</h2><p id="evolution-bonus-effect">Энергия за открытые и новые формы</p><div class="upgrade-owned">Уровень <b id="evolution-bonus-level">0</b></div></div>
+            <button class="buy-button" id="buy-evolution-bonus" type="button"><span>Купить</span><b><img class="coin-icon" src="assets/energy-sun.svg" alt="" /> <em id="evolution-bonus-cost">3 000</em></b></button>
+          </article>
+          <article class="upgrade-card" data-upgrade-key="sparkVacuumLevel">
+            <div class="upgrade-icon"><img src="assets/upgrades/spark-vacuum.png" alt="Пылесос для искр" /></div>
+            <div class="upgrade-info"><h2>Искро-пылесос</h2><p id="spark-vacuum-effect">Сам собирает появившиеся искры</p><div class="upgrade-owned">Уровень <b id="spark-vacuum-level">0</b></div></div>
+            <button class="buy-button" id="buy-spark-vacuum" type="button"><span>Купить</span><b><img class="coin-icon" src="assets/energy-sun.svg" alt="" /> <em id="spark-vacuum-cost">3 600</em></b></button>
+          </article>
+          <article class="upgrade-card" data-upgrade-key="beeTurboLevel">
+            <div class="upgrade-icon"><img src="assets/upgrades/bee-turbine.png" alt="Пчела с пропеллером" /></div>
+            <div class="upgrade-info"><h2>Пчело-турбина</h2><p id="bee-turbo-effect">Дополнительно ускоряет пассивный доход</p><div class="upgrade-owned">Уровень <b id="bee-turbo-level">0</b></div></div>
+            <button class="buy-button" id="buy-bee-turbo" type="button"><span>Купить</span><b><img class="coin-icon" src="assets/energy-sun.svg" alt="" /> <em id="bee-turbo-cost">4 500</em></b></button>
+          </article>
+          <article class="upgrade-card" data-upgrade-key="sunAlarmLevel">
+            <div class="upgrade-icon"><img src="assets/upgrades/sun-alarm.png" alt="Солнечный будильник" /></div>
+            <div class="upgrade-info"><h2>Солнечный будильник</h2><p id="sun-alarm-effect">Время от времени дарит энергию</p><div class="upgrade-owned">Уровень <b id="sun-alarm-level">0</b></div></div>
+            <button class="buy-button" id="buy-sun-alarm" type="button"><span>Купить</span><b><img class="coin-icon" src="assets/energy-sun.svg" alt="" /> <em id="sun-alarm-cost">5 500</em></b></button>
+          </article>
+          <article class="upgrade-card" data-upgrade-key="echoClickLevel">
+            <div class="upgrade-icon"><img src="assets/upgrades/verity-twin.png" alt="Два Верити" /></div>
+            <div class="upgrade-info"><h2>Верити-двойник</h2><p id="echo-click-effect">Иногда повторяет часть энергии клика</p><div class="upgrade-owned">Уровень <b id="echo-click-level">0</b></div></div>
+            <button class="buy-button" id="buy-echo-click" type="button"><span>Купить</span><b><img class="coin-icon" src="assets/energy-sun.svg" alt="" /> <em id="echo-click-cost">7 000</em></b></button>
+          </article>
+          <article class="upgrade-card" data-upgrade-key="yawnBatteryLevel">
+            <div class="upgrade-icon"><img src="assets/upgrades/yawn-battery.png" alt="Улыбающаяся батарейка" /></div>
+            <div class="upgrade-info"><h2>Зевок-батарейка</h2><p id="yawn-battery-effect">Пауза заряжает бонус к следующему клику</p><div class="upgrade-owned">Уровень <b id="yawn-battery-level">0</b></div></div>
+            <button class="buy-button" id="buy-yawn-battery" type="button"><span>Купить</span><b><img class="coin-icon" src="assets/energy-sun.svg" alt="" /> <em id="yawn-battery-cost">8 500</em></b></button>
+          </article>
+          <article class="upgrade-card" data-upgrade-key="fanfareLevel">
+            <div class="upgrade-icon"><img src="assets/upgrades/form-fanfare.png" alt="Золотая труба с маленькими Верити" /></div>
+            <div class="upgrade-info"><h2>Формо-фанфары</h2><p id="fanfare-effect">Каждая открытая форма усиливает клик</p><div class="upgrade-owned">Уровень <b id="fanfare-level">0</b></div></div>
+            <button class="buy-button" id="buy-fanfare" type="button"><span>Купить</span><b><img class="coin-icon" src="assets/energy-sun.svg" alt="" /> <em id="fanfare-cost">11 000</em></b></button>
+          </article>
+        </div>
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      </aside>
+    </main>
+    <dialog id="settings-dialog" class="settings-dialog" aria-labelledby="settings-title">
+      <div class="dialog-heading"><div><span class="shop-kicker">ПАРАМЕТРЫ ИГРЫ</span><h2 id="settings-title">Настройки</h2></div><button id="close-settings" class="dialog-close" type="button" aria-label="Закрыть">×</button></div>
+      <p class="settings-description">Здесь можно начать игру заново.</p>
+      <button id="reset-progress" class="reset-button" type="button">Сбросить прогресс</button>
+      <p class="reset-hint">Монеты, улучшения и открытые формы будут сброшены.</p>
+    </dialog>
+    <script src="game.js"></script>
+  </body>
+</html>
