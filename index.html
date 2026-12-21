@@ -4,29 +4,50 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#a18b68" />
-    <title>Верити — кликер</title>
+    <title>Верити кликер</title>
     <link rel="stylesheet" href="style.css" />
+    <script defer src="/sdk.js"></script>
+    <script defer src="game.js"></script>
   </head>
   <body>
-    <main id="game-shell" class="game-shell theme-0">
+    <svg class="game-filters" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="form-edge-detail" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+          <feConvolveMatrix order="3" kernelMatrix="0 -0.14 0 -0.14 1.56 -0.14 0 -0.14 0" edgeMode="duplicate" preserveAlpha="true" />
+        </filter>
+      </defs>
+    </svg>
+    <main id="game-shell" inert class="game-shell theme-0">
       <section id="play-zone" class="play-zone theme-0" aria-label="Игровая зона">
         <header class="play-header">
-          <div class="balance"><img class="coin-icon" src="assets/energy-sun.svg" alt="" /><span id="coins">0</span><small>энергия</small></div>
+          <div class="energy-actions">
+            <div class="balance"><img class="coin-icon" src="assets/energy-sun.svg" alt="" /><span id="coins">0</span><small>энергия</small></div>
+            <section id="click-boost" class="click-boost" aria-label="Рекламный буст кликов">
+              <button id="activate-click-boost" class="boost-button" type="button" aria-describedby="click-boost-status" disabled>
+                <svg class="boost-play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5v13l10-6.5z" fill="currentColor"/></svg>
+                <span class="boost-button-copy"><strong>×2 клик</strong><span id="click-boost-label">За рекламу · 60 сек</span></span>
+              </button>
+              <p id="click-boost-status" class="boost-status" role="status" aria-live="polite">Подключаем рекламу…</p>
+            </section>
+          </div>
         </header>
 
         <div class="playfield">
           <div class="ambient ambient-one" aria-hidden="true"></div>
           <div class="ambient ambient-two" aria-hidden="true"></div>
           <div class="backdrop-doodles" aria-hidden="true">
-            <img class="backdrop-veriti backdrop-veriti-01" data-bg-verity src="assets/verity/forms/verity-01.png" alt="" draggable="false" />
-            <img class="backdrop-veriti backdrop-veriti-02" data-bg-verity src="assets/verity/forms/verity-01.png" alt="" draggable="false" />
-            <img class="backdrop-veriti backdrop-veriti-03" data-bg-verity src="assets/verity/forms/verity-01.png" alt="" draggable="false" />
-            <img class="backdrop-veriti backdrop-veriti-04" data-bg-verity src="assets/verity/forms/verity-01.png" alt="" draggable="false" />
-            <img class="backdrop-veriti backdrop-veriti-05" data-bg-verity src="assets/verity/forms/verity-01.png" alt="" draggable="false" />
-            <img class="backdrop-veriti backdrop-veriti-06" data-bg-verity src="assets/verity/forms/verity-01.png" alt="" draggable="false" />
-            <img class="backdrop-veriti backdrop-veriti-07" data-bg-verity src="assets/verity/forms/verity-01.png" alt="" draggable="false" />
-            <img class="backdrop-veriti backdrop-veriti-08" data-bg-verity src="assets/verity/forms/verity-01.png" alt="" draggable="false" />
-            <img class="backdrop-veriti backdrop-veriti-09" data-bg-verity src="assets/verity/forms/verity-01.png" alt="" draggable="false" />
+            <i class="sky-map sky-map-left"></i>
+            <i class="sky-map sky-map-right"></i>
+            <i class="ringed-world"></i>
+            <img class="backdrop-veriti backdrop-veriti-01" data-bg-verity src="assets/verity/forms/verity-01-v2.png" alt="" draggable="false" />
+            <img class="backdrop-veriti backdrop-veriti-02" data-bg-verity src="assets/verity/forms/verity-01-v2.png" alt="" draggable="false" />
+            <img class="backdrop-veriti backdrop-veriti-03" data-bg-verity src="assets/verity/forms/verity-01-v2.png" alt="" draggable="false" />
+            <img class="backdrop-veriti backdrop-veriti-04" data-bg-verity src="assets/verity/forms/verity-01-v2.png" alt="" draggable="false" />
+            <img class="backdrop-veriti backdrop-veriti-05" data-bg-verity src="assets/verity/forms/verity-01-v2.png" alt="" draggable="false" />
+            <img class="backdrop-veriti backdrop-veriti-06" data-bg-verity src="assets/verity/forms/verity-01-v2.png" alt="" draggable="false" />
+            <img class="backdrop-veriti backdrop-veriti-07" data-bg-verity src="assets/verity/forms/verity-01-v2.png" alt="" draggable="false" />
+            <img class="backdrop-veriti backdrop-veriti-08" data-bg-verity src="assets/verity/forms/verity-01-v2.png" alt="" draggable="false" />
+            <img class="backdrop-veriti backdrop-veriti-09" data-bg-verity src="assets/verity/forms/verity-01-v2.png" alt="" draggable="false" />
             <span class="doodle-star doodle-star-a">✦</span><span class="doodle-star doodle-star-b">✧</span>
             <span class="doodle-star doodle-star-c">✦</span><span class="doodle-star doodle-star-d">✧</span>
             <span class="doodle-dot doodle-dot-a"></span><span class="doodle-dot doodle-dot-b"></span>
@@ -37,7 +58,7 @@
           </div>
           <div class="side-stats" aria-label="Показатели Верити">
             <div class="side-stat"><span>СИЛА КЛИКА</span><strong>+<i id="click-power">1</i></strong></div>
-            <div class="side-stat"><span>В СЕКУНДУ</span><strong>+<i id="passive-rate">0</i></strong></div>
+            <div class="side-stat"><span>В СЕКУНДУ<span id="passive-gift-time"></span></span><strong>+<i id="passive-rate">0</i></strong></div>
           </div>
           <div class="streak-card" aria-label="Серия быстрых кликов">
             <span class="streak-mark" aria-hidden="true">⚡</span>
@@ -47,32 +68,47 @@
             <div class="quest-heading"><span>ЗАДАНИЕ</span><strong><img class="coin-icon" src="assets/energy-sun.svg" alt="" /> <span id="quest-reward">20</span></strong></div>
             <div class="quest-title">Сделай <b id="quest-goal">10</b> кликов</div>
             <div class="quest-progress-row"><div class="quest-track"><div id="quest-fill" class="quest-fill"></div></div><strong><span id="quest-count">0</span>/<span id="quest-total">10</span></strong></div>
+            <small id="quest-form-reward" class="quest-form-reward" hidden></small>
           </section>
           <button id="settings-button" class="settings-button" type="button" aria-label="Настройки" aria-haspopup="dialog" aria-controls="settings-dialog">
             <svg viewBox="0 0 64 64" aria-hidden="true"><defs><mask id="gear-cutout"><rect width="64" height="64" fill="white"/><circle cx="32" cy="32" r="8.5" fill="black"/></mask></defs><path class="gear-shape" mask="url(#gear-cutout)" d="M27 3H37V11.5Q40 12.5 42.5 14L49 8L56 15L50 21.5Q51.5 24 52.5 27H61V37H52.5Q51.5 40 50 42.5L56 49L49 56L42.5 50Q40 51.5 37 52.5V61H27V52.5Q24 51.5 21.5 50L15 56L8 49L14 42.5Q12.5 40 11.5 37H3V27H11.5Q12.5 24 14 21.5L8 15L15 8L21.5 14Q24 12.5 27 11.5Z"/><circle class="gear-hole" cx="32" cy="32" r="8.5"/></svg>
           </button>
-          <button id="sound-toggle" class="sound-button" type="button" aria-label="Включить звук" aria-pressed="false" title="Включить звук">
-            <svg viewBox="0 0 32 32" aria-hidden="true"><path class="music-note" d="M12 22V7l15-3v15"/><circle class="music-note" cx="8" cy="24" r="4.5"/><circle class="music-note" cx="22" cy="21" r="4.5"/><path class="sound-off-slash" d="M4 28 28 4"/></svg>
-          </button>
-          <div class="character-title"><strong id="form-name">Обычный Верити</strong></div>
+          <div class="character-title"><strong id="form-name">Солнечный Верити</strong></div>
           <div class="character-wrap">
             <div id="verity" class="verity level-0" role="button" tabindex="0" aria-label="Нажми на Верити">
-              <img id="verity-art" class="verity-art" src="assets/verity/verity-base.svg" alt="Верити" draggable="false" />
+              <img id="verity-art" class="verity-art" src="assets/verity/forms/verity-01-v2.png" alt="Верити" draggable="false" />
             </div>
             <div id="tap-burst" class="tap-burst" aria-hidden="true">+1</div>
+            <div id="character-hint" class="character-hint">
+              <span>Кликай</span>
+              <svg viewBox="0 0 108 42" aria-hidden="true" focusable="false">
+                <path d="M101 6C73 7 38 14 8 34m4-13L8 34l15 1"/>
+              </svg>
+            </div>
           </div>
 
           <section class="progress-card" aria-label="Прогресс до следующей формы">
             <span>До следующей формы</span>
             <strong id="progress-text">0 / 10 очков</strong>
           </section>
-          <div id="character-hint" class="character-hint">Нажми, чтобы получить энергию</div>
+          <div class="play-actions">
+            <button id="shop-open" type="button" aria-haspopup="dialog" aria-controls="mobile-shop" aria-label="Открыть улучшения">
+              <svg class="shop-open-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 9h16l1.2 11H2.8L4 9Z"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="m12 12 .8 2.1 2.2.9-2.2.8L12 18l-.8-2.2-2.2-.8 2.2-.9L12 12Z" fill="currentColor" stroke="none"/>
+              </svg>
+              <span>Улучшения</span>
+            </button>
+            <button id="album-open" type="button" aria-haspopup="dialog" aria-controls="album"><span class="album-book" aria-hidden="true">✦</span><span>Альбом</span><b id="album-total">1/40</b></button>
+          </div>
         </div>
 
       </section>
 
-      <aside class="shop-panel" aria-label="Улучшения">
-        <header class="shop-header"><h1>Улучшения</h1></header>
+      <aside id="shop-panel" class="shop-panel" aria-label="Улучшения">
+        <header class="shop-header"><h1 id="shop-title">Улучшения</h1><button id="shop-close" type="button" aria-label="Закрыть улучшения">×</button></header>
+        <button id="gift-open" type="button" aria-haspopup="dialog" aria-controls="gift" hidden>
+          <span class="gift-icon" aria-hidden="true">🎁</span><span>Открыть подарок</span>
+        </button>
         <div class="shop-list">
           <article class="upgrade-card" data-upgrade-key="clickLevel">
             <div class="upgrade-icon icon-pulse"><img src="assets/upgrades/boom-clicker.png" alt="Палец нажимает на кнопку" /></div>
@@ -86,7 +122,7 @@
           </article>
           <article class="upgrade-card" data-upgrade-key="critLevel">
             <div class="upgrade-icon icon-surge"><img src="assets/upgrades/sneeze-crit.png" alt="Весёлый голубой Верити с искрами" /></div>
-            <div class="upgrade-info"><h2>Апчхи-крит</h2><p>Шанс получить x4 энергии</p><div class="upgrade-owned">Уровень <b id="crit-upgrade-level">0</b></div></div>
+            <div class="upgrade-info"><h2>Апчхи-крит</h2><p id="crit-upgrade-effect"></p><div class="upgrade-owned">Уровень <b id="crit-upgrade-level">0</b></div></div>
             <button class="buy-button" id="buy-crit" type="button"><span>Купить</span><b><img class="coin-icon" src="assets/energy-sun.svg" alt="" /> <em id="crit-upgrade-cost">160</em></b></button>
           </article>
           <article class="upgrade-card" data-upgrade-key="comboLevel">
@@ -174,16 +210,109 @@
             <div class="upgrade-info"><h2>Формо-фанфары</h2><p id="fanfare-effect">Каждая открытая форма усиливает клик</p><div class="upgrade-owned">Уровень <b id="fanfare-level">0</b></div></div>
             <button class="buy-button" id="buy-fanfare" type="button"><span>Купить</span><b><img class="coin-icon" src="assets/energy-sun.svg" alt="" /> <em id="fanfare-cost">11 000</em></b></button>
           </article>
+          <article class="upgrade-card upgrade-locked" data-upgrade-key="cometEngineLevel">
+            <div class="upgrade-icon"><img src="assets/upgrades/comet-engine.svg" alt="" /></div>
+            <div class="upgrade-info"><h2>Кометный двигатель</h2><p id="comet-engine-effect"></p><div class="upgrade-owned">Уровень <b id="comet-engine-level">0</b></div></div>
+            <button class="buy-button" id="buy-comet-engine" type="button" disabled><span>Закрыто</span><b><img class="coin-icon" src="assets/energy-sun.svg" alt="" /> <em id="comet-engine-cost">112 500</em></b></button>
+          </article>
+          <article class="upgrade-card upgrade-locked" data-upgrade-key="orbitStationLevel">
+            <div class="upgrade-icon"><img src="assets/upgrades/orbit-station.svg" alt="" /></div>
+            <div class="upgrade-info"><h2>Орбитальная станция</h2><p id="orbit-station-effect"></p><div class="upgrade-owned">Уровень <b id="orbit-station-level">0</b></div></div>
+            <button class="buy-button" id="buy-orbit-station" type="button" disabled><span>Закрыто</span><b><img class="coin-icon" src="assets/energy-sun.svg" alt="" /> <em id="orbit-station-cost">225 000</em></b></button>
+          </article>
+          <article class="upgrade-card upgrade-locked" data-upgrade-key="prismLensLevel">
+            <div class="upgrade-icon"><img src="assets/upgrades/prism-lens.svg" alt="" /></div>
+            <div class="upgrade-info"><h2>Призматическая линза</h2><p id="prism-lens-effect"></p><div class="upgrade-owned">Уровень <b id="prism-lens-level">0</b></div></div>
+            <button class="buy-button" id="buy-prism-lens" type="button" disabled><span>Закрыто</span><b><img class="coin-icon" src="assets/energy-sun.svg" alt="" /> <em id="prism-lens-cost">450 000</em></b></button>
+          </article>
+          <article class="upgrade-card upgrade-locked" data-upgrade-key="novaNavigatorLevel">
+            <div class="upgrade-icon"><img src="assets/upgrades/nova-navigator.svg" alt="" /></div>
+            <div class="upgrade-info"><h2>Навигатор сверхновой</h2><p id="nova-navigator-effect"></p><div class="upgrade-owned">Уровень <b id="nova-navigator-level">0</b></div></div>
+            <button class="buy-button" id="buy-nova-navigator" type="button" disabled><span>Закрыто</span><b><img class="coin-icon" src="assets/energy-sun.svg" alt="" /> <em id="nova-navigator-cost">800 000</em></b></button>
+          </article>
+          <article class="upgrade-card upgrade-locked" data-upgrade-key="sparkBankLevel">
+            <div class="upgrade-icon"><img src="assets/upgrades/spark-bank.svg" alt="" /></div>
+            <div class="upgrade-info"><h2>Банк искр</h2><p id="spark-bank-effect"></p><div class="upgrade-owned">Уровень <b id="spark-bank-level">0</b></div></div>
+            <button class="buy-button" id="buy-spark-bank" type="button" disabled><span>Закрыто</span><b><img class="coin-icon" src="assets/energy-sun.svg" alt="" /> <em id="spark-bank-cost">750</em></b></button>
+          </article>
+          <article class="upgrade-card upgrade-locked" data-upgrade-key="signalSparkLevel">
+            <div class="upgrade-icon"><img src="assets/upgrades/signal-spark.svg" alt="" /></div>
+            <div class="upgrade-info"><h2>Сигнальная искра</h2><p id="signal-spark-effect"></p><div class="upgrade-owned">Уровень <b id="signal-spark-level">0</b></div></div>
+            <button class="buy-button" id="buy-signal-spark" type="button" disabled><span>Закрыто</span><b><img class="coin-icon" src="assets/energy-sun.svg" alt="" /> <em id="signal-spark-cost">40 000</em></b></button>
+          </article>
+          <article class="upgrade-card upgrade-locked" data-upgrade-key="orbitReserveLevel">
+            <div class="upgrade-icon"><img src="assets/upgrades/orbit-reserve.svg" alt="" /></div>
+            <div class="upgrade-info"><h2>Орбитальный резерв</h2><p id="orbit-reserve-effect"></p><div class="upgrade-owned">Уровень <b id="orbit-reserve-level">0</b></div></div>
+            <button class="buy-button" id="buy-orbit-reserve" type="button" disabled><span>Закрыто</span><b><img class="coin-icon" src="assets/energy-sun.svg" alt="" /> <em id="orbit-reserve-cost">45 000</em></b></button>
+          </article>
+          <article class="upgrade-card upgrade-locked" data-upgrade-key="overflowLevel">
+            <div class="upgrade-icon"><img src="assets/upgrades/overflow.svg" alt="" /></div>
+            <div class="upgrade-info"><h2>Перелив энергии</h2><p id="overflow-effect"></p><div class="upgrade-owned">Уровень <b id="overflow-level">0</b></div></div>
+            <button class="buy-button" id="buy-overflow" type="button" disabled><span>Закрыто</span><b><img class="coin-icon" src="assets/energy-sun.svg" alt="" /> <em id="overflow-cost">462 500</em></b></button>
+          </article>
+          <article class="upgrade-card upgrade-locked" data-upgrade-key="formBeaconLevel">
+            <div class="upgrade-icon"><img src="assets/upgrades/form-beacon.svg" alt="" /></div>
+            <div class="upgrade-info"><h2>Маяк превращения</h2><p id="form-beacon-effect"></p><div class="upgrade-owned">Уровень <b id="form-beacon-level">0</b></div></div>
+            <button class="buy-button" id="buy-form-beacon" type="button" disabled><span>Закрыто</span><b><img class="coin-icon" src="assets/energy-sun.svg" alt="" /> <em id="form-beacon-cost">750 000</em></b></button>
+          </article>
         </div>
         <div id="toast" class="toast" role="status" aria-live="polite"></div>
       </aside>
     </main>
-    <dialog id="settings-dialog" class="settings-dialog" aria-labelledby="settings-title">
-      <div class="dialog-heading"><div><span class="shop-kicker">ПАРАМЕТРЫ ИГРЫ</span><h2 id="settings-title">Настройки</h2></div><button id="close-settings" class="dialog-close" type="button" aria-label="Закрыть">×</button></div>
-      <p class="settings-description">Здесь можно начать игру заново.</p>
-      <button id="reset-progress" class="reset-button" type="button">Сбросить прогресс</button>
-      <p class="reset-hint">Монеты, улучшения и открытые формы будут сброшены.</p>
+    <dialog id="mobile-shop" aria-labelledby="shop-title"></dialog>
+    <dialog id="album" class="collection-dialog" aria-labelledby="album-title">
+      <header><h2 id="album-title">Альбом Верити</h2><button type="button" data-close="album" aria-label="Закрыть альбом">×</button></header>
+      <p id="album-count"></p><button id="auto-skin" type="button">Показывать текущую форму</button>
+      <div id="album-grid"></div>
     </dialog>
-    <script src="game.js"></script>
+    <dialog id="gift" class="collection-dialog gift-dialog" aria-labelledby="gift-title" aria-describedby="gift-prompt">
+      <header class="gift-header">
+        <img id="gift-form-art" class="gift-form-art" alt="" />
+        <div><h2 id="gift-title">Награда за превращение</h2><p id="gift-form-name"></p></div>
+        <button class="gift-close" type="button" data-close="gift" aria-label="Выбрать позже">×</button>
+      </header>
+      <p id="gift-prompt">Выбери одну награду</p>
+      <div class="gift-options">
+        <button id="gift-energy" class="gift-option gift-option-energy" type="button">
+          <img class="gift-option-icon" src="assets/energy-sun.svg" alt="" />
+          <span class="gift-option-label">Энергия сразу</span>
+          <strong id="gift-energy-value"></strong>
+          <small>На баланс сразу</small>
+        </button>
+        <button id="gift-income" class="gift-option gift-option-income" type="button">
+          <img class="gift-option-icon" src="assets/upgrades/orbit-station.svg" alt="" />
+          <span class="gift-option-label">Доход на минуту</span>
+          <strong id="gift-income-value"></strong>
+          <small id="gift-income-detail"></small>
+        </button>
+      </div>
+    </dialog>
+    <div id="reveal" role="status" hidden><img alt=""><div><small>Новая форма!</small><strong></strong><span></span></div></div>
+    <dialog id="form-ad-dialog" class="collection-dialog form-ad-dialog" aria-labelledby="form-ad-title">
+      <h2 id="form-ad-title">Новая форма!</h2>
+      <p id="form-ad-name"></p>
+      <button id="form-ad-continue" class="form-ad-continue" type="button">Продолжить · возможна реклама</button>
+    </dialog>
+    <dialog id="settings-dialog" class="settings-dialog" aria-labelledby="settings-title">
+      <div class="dialog-heading"><h2 id="settings-title">Настройки</h2><button id="close-settings" class="dialog-close" type="button" aria-label="Закрыть">×</button></div>
+      <section class="settings-card" aria-labelledby="language-title">
+        <h3 id="language-title">Язык игры</h3>
+        <div class="language-options" role="group" aria-labelledby="language-title">
+          <button type="button" data-language="ru" lang="ru" aria-pressed="true"><small aria-hidden="true">RU</small>Русский</button>
+          <button type="button" data-language="en" lang="en" aria-pressed="false"><small aria-hidden="true">EN</small>English</button>
+        </div>
+      </section>
+      <section class="settings-card" aria-labelledby="sound-title">
+        <h3 id="sound-title">Звук игры</h3>
+        <button id="sound-toggle" class="settings-sound" type="button" aria-labelledby="sound-title" aria-pressed="false">
+          <span class="sound-switch" aria-hidden="true"></span><span id="sound-state">Выключен</span>
+        </button>
+      </section>
+      <section class="settings-card settings-progress" aria-labelledby="settings-progress-title">
+        <h3 id="settings-progress-title">Прогресс игры</h3>
+        <p class="reset-hint">Монеты, улучшения и открытые формы будут сброшены.</p>
+        <button id="reset-progress" class="reset-button" type="button">Сбросить прогресс</button>
+      </section>
+    </dialog>
   </body>
 </html>
